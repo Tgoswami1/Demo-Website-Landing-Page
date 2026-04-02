@@ -1,0 +1,79 @@
+currently using this 
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Demo Product</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f5f7fa;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #333;
+    }
+
+    p {
+      font-size: 18px;
+      color: #666;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #signup-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #demo-btn {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Welcome to My Product</h1>
+  <p>This is a demo landing page for analytics tracking.</p>
+
+  <button id="signup-btn" class="btn">Sign Up</button>
+  <button id="demo-btn" class="btn">Request Demo</button>
+
+  <!-- Amplitude Script -->
+  <script src="https://cdn.amplitude.com/libs/amplitude-8.17.0-min.gz.js"></script>
+  <script>
+    amplitude.getInstance().init("343e217e4102be2b54d041fb18b59b96");
+    amplitude.getInstance().setUserId("user_" + Math.floor(Math.random() * 10000));
+
+    // Page view event
+    amplitude.getInstance().logEvent("Page Viewed");
+
+    // CTA tracking
+    document.getElementById("signup-btn").addEventListener("click", function() {
+      amplitude.getInstance().logEvent("Sign Up Clicked");
+    });
+
+    document.getElementById("demo-btn").addEventListener("click", function() {
+      amplitude.getInstance().logEvent("Request Demo Clicked");
+    });
+  </script>
+
+</body>
+</html>
